@@ -1,0 +1,4 @@
+{"tools":[
+{"name":"neurosym","version":"1.0.0","purpose":"Persian sentences to logic form (neural tagger) and symbolic proof","interface":"NEUROSYM.solve(text)","dependencies":[],"permissions":[],"tests":"node test.js","docs":"README.md"},
+{"name":"alireza-yazdi-lm-engine","version":"2.0.0","purpose":"Persian chat: math, logic, atlas retrieval, story mode, formula tools","interface":"AYLM.create(kb,{load,save}).answer(text)","dependencies":[],"permissions":["localStorage"],"tests":"node test.js","docs":"README.md"},
+{"name":"alireza-yazdi-lm-worker","version":"1.0.0","purpose":"In-browser inference for Yazdi LM model.bin + model.json (format 1)","interface":"Web Worker messages: load, gen, encode, logits","dependencies":[],"permissions":["IndexedDB (app)"],"tests":"token-exact and logit parity (<2e-6) against train_yazdi_lm.py","docs":"README.md"}]}

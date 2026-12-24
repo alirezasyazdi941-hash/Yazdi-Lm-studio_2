@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Alireza Yazdi LM</title>
+<meta name="description" content="Persian neuro-symbolic chat assistant with in-browser language model inference, math and logic reasoning, retrieval, and coding tools.">
+<meta property="og:title" content="Alireza Yazdi LM">
+<meta property="og:description" content="Persian neuro-symbolic chat assistant with in-browser language model inference, math and logic reasoning, retrieval, and coding tools.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yazdi LM">
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<header>
+  <div class="orb"></div>
+  <div class="ttl"><b>Alireza Yazdi LM</b><small id="mode">موتور داخلی</small></div>
+  <button id="new" aria-label="گفتگوی تازه">＋</button>
+  <button id="gear" aria-label="تنظیمات">⚙︎</button>
+</header>
+<main id="log"></main>
+<footer>
+  <div id="chips"></div>
+  <div id="menu" hidden>
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>تصویر</span><input type="file" accept="image/*" multiple class="vh"></label>
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>دوربین</span><input type="file" accept="image/*" capture="environment" class="vh"></label>
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span>فایل</span><input type="file" accept=".txt,.md,.pdf,.json,.jsonl,.csv,.js,.py,.html,.css" multiple class="vh"></label>
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>ویدیو و صدا</span><input type="file" accept="video/*,audio/*" multiple class="vh"></label>
+  </div>
+  <div id="tray" hidden></div>
+  <form id="form" class="rim">
+    <button id="plus" type="button" aria-label="افزودن تصویر، فایل یا مدیا" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></button>
+    <textarea id="inp" rows="1" placeholder="پیامت را بنویس…"></textarea>
+    <button id="send" aria-label="ارسال">↑</button>
+  </form>
+</footer>
+<dialog id="dlg">
+  <h3>تنظیمات <small>· نسخهٔ ۱۸</small></h3>
+  <h4>حافظه‌های تفکیک‌شده (۶ لایه)</h4>
+  <p id="memstats"></p>
+  <h4>آموخته‌ها — <span id="count"></span></h4>
+  <textarea id="ltext" rows="3" placeholder="متن را بنویس یا بچسبان…"></textarea>
+  <div class="row"><button id="ladd" class="pri" type="button">افزودن</button><button id="lcancel" type="button" hidden>انصراف</button></div>
+  <p id="lmsg"></p>
+  <input id="lfind" placeholder="جستجو در آموخته‌ها">
+  <div id="llist"></div>
+  <p>λ: سهم متن بازیابی‌شده در جمله‌سازی مدل. وقتی «همیشه مدل خودم» روشن است، تقریباً اثری ندارد.</p>
+  <div class="row"><label>λ حافظه <select id="lam"><option>0</option><option>0.4</option><option selected>0.8</option><option>1.2</option></select></label></div>
+  <div class="row"><button id="exp">پشتیبان</button><label class="btn">بازگردانی<input id="imp" type="file" accept=".json" hidden></label><button id="wipe">پاک کردن</button></div>
+  <div class="row"><button id="emb">فعال‌سازی امبدینگ (دانلود)</button></div>
+  <div class="row"><button id="exptrain">خروجی داده آموزشی از آموخته‌ها</button></div>
+  <h4>کتاب</h4>
+  <p id="bstat"></p>
+  <div class="row"><button id="bdel" type="button">حذف کتاب از این گوشی</button></div>
+  <h4>اینترنت</h4>
+  <p>«وب: پرسش» در ویکی‌پدیا می‌گردد. «بخوان: نشانی» یک صفحه را می‌خواند. «استنتاج: آیا …؟» روی صفحهٔ باز نتیجه می‌گیرد.</p>
+  <label class="chk"><input id="reader" type="checkbox"> برای سایت‌های بسته از واسطهٔ r.jina.ai استفاده شود (نشانی صفحه برایش فرستاده می‌شود)</label>
+  <h4>منابع</h4>
+  <p>متن، تصویر، PDF (متنی یا اسکن)، JSON یا JSONL. فقط روی همین گوشی می‌ماند. جواب از روی منبع نقل می‌شود؛ منبع معتبر انتخاب کن.</p>
+  <p>«دسته» فقط برچسب منبع است. فقط «پزشکی» رفتار را عوض می‌کند: متن کوتاه نمی‌شود و هشدار می‌آید.</p>
+  <label>دسته<select id="scat"><option>عمومی</option><option>ریاضی</option><option>پزشکی</option></select></label>
+  <input id="sname" placeholder="نام منبع">
+  <textarea id="stext" rows="3" placeholder="متن منبع را بچسبان…"></textarea>
+  <div class="row"><button id="sadd" class="pri" type="button">افزودن متن</button><label class="btn">فایل<input id="sfile" type="file" multiple accept=".txt,.md,.pdf,.json,.jsonl,.html,.htm,image/*" hidden></label><button id="smath" type="button">جزوه ریاضی</button></div>
+  <p id="smsg"></p>
+  <div id="slist"></div>
+  <h4>مدل خودم — <span id="mstat">وصل نیست</span></h4>
+  <p>یک مدل کوچک (۴ میلیون پارامتر) داخل برنامه هست و خودش روشن می‌شود. برای مدل بزرگ‌ترت، از Drive یا Files هر دو فایل <b dir="ltr">model.bin</b> و <b dir="ltr">model.json</b> را با هم انتخاب کن. یک بار کافی است؛ روی همین گوشی می‌ماند و جایی آپلود نمی‌شود.</p>
+  <div class="row"><label class="btn pri">انتخاب مدل<input id="mfile" type="file" multiple hidden></label><button id="mdel">حذف مدل</button></div>
+  <label class="chk"><input id="only" type="checkbox"> همیشه مدل خودم جواب بدهد</label>
+  <div class="row"><label>طول کانتکست <select id="ctxwin"><option value="384">384 (بومی)</option><option value="1024">1024</option><option value="2048" selected>2048</option><option value="4096">4096</option></select></label></div>
+  <h4>مدل بزرگ (اختیاری)</h4>
+  <p>هر سرویس سازگار با OpenAI. وقتی موتور داخلی جواب را نداند، پیامت به این آدرس فرستاده می‌شود. کلید فقط در همین مرورگر می‌ماند؛ آن را در گیتهاب ننویس.</p>
+  <label>آدرس<input id="url" dir="ltr" placeholder="https://…/v1"></label>
+  <label>کلید<input id="key" dir="ltr" type="password" autocomplete="off"></label>
+  <label>نام مدل<input id="model" dir="ltr"></label>
+  <label class="chk"><input id="vision" type="checkbox"> تصویرها هم به این مدل فرستاده شوند (مدل باید بینایی داشته باشد)</label>
+  <div class="row"><button id="ok" class="pri">ذخیره</button><button id="close">بستن</button></div>
+</dialog>
+<script src="knowledge.js?v=17"></script>
+<script src="neurosym.js?v=17"></script>
+<script src="engine.js?v=17"></script>
+<script src="atlas-data.js?v=17"></script>
+<script src="skills.js?v=17"></script>
+<script src="norm.js?v=17"></script>
+<script src="bm25.js?v=17"></script>
+<script src="chunks.js?v=17"></script>
+<script src="scales.js?v=17"></script>
+<script src="hybrid.js?v=17"></script>
+<script src="reason.js?v=17"></script>
+<script src="fa-lex.js?v=17"></script>
+<script src="fa-parse.js?v=17"></script>
+<script src="fa-logic.js?v=17"></script>
+<script src="fa-token.js?v=17"></script>
+<script src="tokenizer.js?v=17"></script>
+<script src="grammar.js?v=17"></script>
+<script src="logic-lex.js?v=17"></script>
+<script src="logic-form.js?v=17"></script>
+<script src="logic-parse.js?v=17"></script>
+<script src="logic-solve.js?v=17"></script>
+<script src="logic-engine.js?v=17"></script>
+<script src="learn.js?v=17"></script>
+<script src="editor.js?v=17"></script>
+<script src="mathx.js?v=17"></script>
+<script src="assistant.js?v=17"></script>
+<script src="semantic.js?v=17"></script>
+<script src="sources.js?v=17"></script>
+<script src="web.js?v=17"></script>
+<script src="coder-lib.js?v=17"></script>
+<script src="coder-site.js?v=17"></script>
+<script src="coder-projects.js?v=17"></script>
+<script src="coder-fix.js?v=17"></script>
+<script src="coder.js?v=17"></script>
+<script src="canvas.js?v=17"></script>
+<script src="sources-ui.js?v=17"></script>
+<script src="attach.js?v=17"></script>
+<script src="book.js?v=17"></script>
+<script src="exam-solvers.js?v=17"></script>
+<script src="exam.js?v=17"></script>
+<script src="router.js?v=17"></script>
+<script src="lab.js?v=17"></script>
+<script src="wordmath.js?v=17"></script>
+<script src="agents.js?v=17"></script>
+<script src="planner.js?v=17"></script>
+<script src="logic-cond.js?v=17"></script>
+<script src="evidence.js?v=17"></script>
+<script src="memory.js?v=18"></script>
+<script src="memory-manager.js?v=18"></script>
+<script src="conversation.js?v=18"></script>
+<script src="conversation-manager.js?v=18"></script>
+<script src="model-manager.js?v=18"></script>
+<script src="task-planner.js?v=18"></script>
+<script src="agent-executor.js?v=18"></script>
+<script src="app.js?v=18"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
