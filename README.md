@@ -1,5 +1,10 @@
 # Alireza Yazdi LM
 
+## نسخه ۲۰
+- کتابخانه‌ی چندکتابی: کتاب‌ها · کتاب ۲ · حذف کتاب ۲
+- ترجمه‌ی کامل سند (doc-translate.js): ترجمه کامل · ادامه ترجمه · توقف ترجمه · ترجمه صفحه ۳ · دانلود ترجمه · ایمیل ترجمه: …
+- سهمیه‌ی MyMemory: روزی ۵٬۰۰۰ نویسه، با ایمیل ۵۰٬۰۰۰. اگر «مدل بزرگ» تنظیم شده باشد، ترجمه با آن انجام می‌شود.
+
 Persian chat assistant by Alireza Pourhossein Yazdi. Flat, static, runs fully in the browser.
 
 - Neuro-symbolic logic (`neurosym.js`): a small neural word tagger turns Persian sentences into facts and rules; a forward-chaining engine (modus ponens / tollens, negation, contradiction, open world) answers with a proof. The tagger is trained on synthetic sentences only, separately from the language model; check the shown parse for free-form wording
@@ -63,3 +68,9 @@ Parser: `fa-lex.js` (normalize, verbs), `fa-parse.js` (roles), `fa-logic.js` (fi
 
 ## Assistant tree
 `agents.js`: nested assistants with synonyms, negation and live tests. Chat: `دستیارها`, `مسیر: …`, `آزمایش دستیارها`. Test: `node test-agents.js`
+
+## Chat layer
+`app.js` only wires modules. `chat-controller.js` runs one message through the ordered steps in `chat-steps.js` (first non-null answer wins). `chat-intents.js` handles greetings; `chat-view.js` draws messages; `chat-book.js`, `chat-files.js`, `chat-chips.js`, `chat-settings.js` cover the rest. To add a capability, write a step returning `{ reply, finish: 'agent' }` or `null` and place it in the list at the end of `chat-steps.js`. Test: `node test-chat.js`
+
+## Brain and experts
+`brain-intent.js` turns a message into language + flags. `brain.js` asks every expert for a bid, runs only the strong ones (and their sub-experts) and keeps the best answer. Experts: `expert-core.js` (help, math, logic), `expert-lang.js` (dictionary, spelling, grammar rules, English checker). Register new ones in `brain-setup.js`. Knowledge packs (`lex-fa-en.json`, `lang-fa.json`, `lang-en.json`) load only when needed; keep each under 200 KB. Anything no expert claims goes to the previous chain in `chat-steps.js`. Test: `node test-brain.js`

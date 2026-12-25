@@ -10,11 +10,18 @@
     };
 
     let messages = load();
-    let activeContext = null; // آخرین سند/صفحهٔ پیوست یا وب
+    const ctxKey = 'aylm.ctx';
+    let contexts = []; // سندها و صفحه‌های پیوست‌شده؛ تازه‌ترین در آخر
+    try { contexts = JSON.parse(storage?.getItem(ctxKey)) || []; } catch {}
+    const persistContexts = () => { try { storage?.setItem(ctxKey, JSON.stringify(contexts)); } catch {} };
 
     function getMessages() { return messages; }
-    function getActiveContext() { return activeContext; }
-    function setActiveContext(ctx) { activeContext = ctx; }
+    function getContexts() { return contexts; }
+    function getActiveContext() { return contexts[contexts.length - 1] || null; }
+    function setActiveContext(ctx) {
+      contexts = ctx ? [...contexts.filter(c => c.name !== ctx.name), ctx].slice(-10) : [];
+      persistContexts();
+    }
 
     function addUser(text, extra = {}) {
       const msg = { me: 1, text, at: Date.now(), ...extra };
@@ -42,6 +49,8 @@
         src: reply.src,
         fb: reply.fb,
         pages: reply.pages,
+        book: reply.book,
+        dl: reply.dl,
         art: reply.art,
         confidence: reply.confidence,
         calibration: reply.calibration,
@@ -75,12 +84,12 @@
 
     function reset() {
       messages = [];
-      activeContext = null;
+      setActiveContext(null);
       persist(messages);
     }
 
     return {
-      getMessages, getActiveContext, setActiveContext,
+      getMessages, getActiveContext, getContexts, setActiveContext,
       addUser, addAssistant, rollingSummary, recentTurns, reset
     };
   }

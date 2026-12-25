@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Yazdi LM">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header>
@@ -41,7 +41,7 @@
   </form>
 </footer>
 <dialog id="dlg">
-  <h3>تنظیمات <small>· نسخهٔ ۱۸</small></h3>
+  <h3>تنظیمات <small>· نسخهٔ ۲۰</small></h3>
   <h4>حافظه‌های تفکیک‌شده (۶ لایه)</h4>
   <p id="memstats"></p>
   <h4>آموخته‌ها — <span id="count"></span></h4>
@@ -56,8 +56,8 @@
   <div class="row"><button id="emb">فعال‌سازی امبدینگ (دانلود)</button></div>
   <div class="row"><button id="exptrain">خروجی داده آموزشی از آموخته‌ها</button></div>
   <h4>کتاب</h4>
-  <p id="bstat"></p>
-  <div class="row"><button id="bdel" type="button">حذف کتاب از این گوشی</button></div>
+  <p id="bstat" style="white-space:pre-line"></p>
+  <div class="row"><button id="bdel" type="button">حذف همه‌ی کتاب‌ها از این گوشی</button></div>
   <h4>اینترنت</h4>
   <p>«وب: پرسش» در ویکی‌پدیا می‌گردد. «بخوان: نشانی» یک صفحه را می‌خواند. «استنتاج: آیا …؟» روی صفحهٔ باز نتیجه می‌گیرد.</p>
   <label class="chk"><input id="reader" type="checkbox"> برای سایت‌های بسته از واسطهٔ r.jina.ai استفاده شود (نشانی صفحه برایش فرستاده می‌شود)</label>
@@ -85,7 +85,7 @@
 </dialog>
 <script src="knowledge.js?v=17"></script>
 <script src="neurosym.js?v=17"></script>
-<script src="engine.js?v=17"></script>
+<script src="engine.js?v=22"></script>
 <script src="atlas-data.js?v=17"></script>
 <script src="skills.js?v=17"></script>
 <script src="norm.js?v=17"></script>
@@ -104,7 +104,7 @@
 <script src="logic-form.js?v=17"></script>
 <script src="logic-parse.js?v=17"></script>
 <script src="logic-solve.js?v=17"></script>
-<script src="logic-engine.js?v=17"></script>
+<script src="logic-engine.js?v=22"></script>
 <script src="learn.js?v=17"></script>
 <script src="editor.js?v=17"></script>
 <script src="mathx.js?v=17"></script>
@@ -117,10 +117,10 @@
 <script src="coder-projects.js?v=17"></script>
 <script src="coder-fix.js?v=17"></script>
 <script src="coder.js?v=17"></script>
-<script src="canvas.js?v=17"></script>
+<script src="canvas.js?v=25"></script>
 <script src="sources-ui.js?v=17"></script>
 <script src="attach.js?v=17"></script>
-<script src="book.js?v=17"></script>
+<script src="book.js?v=20"></script>
 <script src="exam-solvers.js?v=17"></script>
 <script src="exam.js?v=17"></script>
 <script src="router.js?v=17"></script>
@@ -133,11 +133,30 @@
 <script src="memory.js?v=18"></script>
 <script src="memory-manager.js?v=18"></script>
 <script src="conversation.js?v=18"></script>
-<script src="conversation-manager.js?v=18"></script>
+<script src="conversation-manager.js?v=20"></script>
 <script src="model-manager.js?v=18"></script>
 <script src="task-planner.js?v=18"></script>
 <script src="agent-executor.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="idb-store.js?v=19"></script>
+<script src="memory-samples.js?v=19"></script>
+<script src="quality.js?v=22"></script>
+<script src="brain-intent.js?v=22"></script>
+<script src="brain.js?v=22"></script>
+<script src="expert-core.js?v=22"></script>
+<script src="tone.js?v=24"></script>
+<script src="translator.js?v=20"></script>
+<script src="expert-lang.js?v=20"></script>
+<script src="brain-setup.js?v=24"></script>
+<script src="doc-translate.js?v=20"></script>
+<script src="chat-intents.js?v=22"></script>
+<script src="chat-view.js?v=20"></script>
+<script src="chat-book.js?v=20"></script>
+<script src="chat-files.js?v=20"></script>
+<script src="chat-steps.js?v=20"></script>
+<script src="chat-controller.js?v=24"></script>
+<script src="chat-chips.js?v=25"></script>
+<script src="chat-settings.js?v=20"></script>
+<script src="app.js?v=20"></script>
 <script src="pwa.js"></script>
 </body>
 </html>
